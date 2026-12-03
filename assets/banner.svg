@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1117"/>
+      <stop offset="1" stop-color="#1f2937"/>
+    </linearGradient>
+    <linearGradient id="wave" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f59e0b"/>
+      <stop offset="1" stop-color="#fbbf24"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="320" fill="url(#bg)"/>
+  <g opacity="0.10" fill="#f9fafb">
+    <rect x="40" y="210" width="14" height="60" rx="7"/>
+    <rect x="66" y="180" width="14" height="120" rx="7"/>
+    <rect x="92" y="150" width="14" height="180" rx="7"/>
+    <rect x="118" y="190" width="14" height="100" rx="7"/>
+    <rect x="144" y="130" width="14" height="220" rx="7"/>
+    <rect x="170" y="170" width="14" height="140" rx="7"/>
+    <rect x="196" y="100" width="14" height="280" rx="7"/>
+    <rect x="222" y="160" width="14" height="160" rx="7"/>
+  </g>
+  <g opacity="0.16" fill="#f9fafb">
+    <rect x="960" y="190" width="14" height="90" rx="7"/>
+    <rect x="986" y="150" width="14" height="170" rx="7"/>
+    <rect x="1012" y="120" width="14" height="230" rx="7"/>
+    <rect x="1038" y="170" width="14" height="130" rx="7"/>
+    <rect x="1064" y="100" width="14" height="270" rx="7"/>
+    <rect x="1090" y="150" width="14" height="170" rx="7"/>
+    <rect x="1116" y="190" width="14" height="90" rx="7"/>
+  </g>
+  <g transform="translate(60 104)">
+    <rect width="112" height="112" rx="26" fill="#111827" stroke="#f59e0b" stroke-width="2"/>
+    <path d="M18 63c0-5 3-9 7-9s7 4 7 9-3 9-7 9-7-4-7-9Zm15-20c0-7 4-12 10-12s10 5 10 12v34c0 7-4 12-10 12s-10-5-10-12V43Zm20 0c0-8 5-14 12-14s12 6 12 14v34c0 8-5 14-12 14s-12-6-12-14V43Zm21 7c0-5 3-9 7-9s7 4 7 9v19c0 5-3 9-7 9s-7-4-7-9V50Z" fill="#f9fafb"/>
+    <path d="M4 56h10m5-16 5 5m-5 27 5-5M84 33l5-5m5 28h10m-15 27 5 5" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <text x="205" y="156" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="52" font-weight="700" fill="#f9fafb">Pot × MiMo TTS</text>
+  <text x="207" y="204" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="21" fill="#9ca3af">Plugin direct-connect · no local proxy · no middleman</text>
+  <g transform="translate(760 56)">
+    <rect x="0" y="0" width="380" height="208" rx="18" fill="#0b1017" stroke="#30363d" stroke-width="2"/>
+    <text x="24" y="38" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#8b949e">windows</text>
+    <text x="24" y="72" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" fill="#f9fafb">Pot</text>
+    <text x="24" y="104" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" fill="#fbbf24">└─ MiMo TTS plugin</text>
+    <text x="24" y="136" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#9ca3af">   └─ api.xiaomimimo.com</text>
+    <text x="24" y="168" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#3fb950">      ├─ base64 audio</text>
+    <text x="24" y="194" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#3fb950">      └─ 🔊</text>
+  </g>
+  <rect x="0" y="312" width="1200" height="8" fill="url(#wave)"/>
+</svg>

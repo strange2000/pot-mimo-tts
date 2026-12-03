@@ -1,0 +1,68 @@
+name: check
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate plugin and docs
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, sys
+
+          root = pathlib.Path('.')
+          errors = []
+
+          info = json.loads((root/'plugin'/'info.json').read_text(encoding='utf-8'))
+          for key in ('id', 'plugin_type', 'icon', 'display', 'needs', 'language'):
+              if key not in info:
+                  errors.append('info.json missing key: ' + key)
+          if info.get('plugin_type') != 'tts':
+              errors.append('plugin_type must be tts')
+          need_keys = {n.get('key') for n in info.get('needs', [])}
+          for key in ('apiKey', 'voice', 'style', 'endpoint'):
+              if key not in need_keys:
+                  errors.append('needs missing option: ' + key)
+
+          main = (root/'plugin'/'main.js').read_text(encoding='utf-8')
+          for token in ('async function tts(', 'api.xiaomimimo.com',
+                        'mimo-v2.5-tts', 'message.audio.data', 'responseType: 1'):
+              if token not in main:
+                  errors.append('main.js missing token: ' + token)
+
+          for name in ('plugin/mimo.svg', 'README.md', 'README.en.md', 'LICENSE', 'assets/banner.svg'):
+              if not (root/name).is_file():
+                  errors.append('missing file: ' + name)
+          for name in ('README.md', 'README.en.md'):
+              text = (root/name).read_text(encoding='utf-8')
+              if 'for-the-badge' not in text or 'googletranslate' not in text:
+                  errors.append(name + ' missing language switcher badges')
+              if 'assets/banner.svg' not in text:
+                  errors.append(name + ' missing banner')
+
+          pkg = root/'releases'/'plugin.com.xiaomi.mimo_tts.potext'
+          if not pkg.is_file():
+              errors.append('release package missing')
+          else:
+              import zipfile
+              with zipfile.ZipFile(pkg) as z:
+                  names = set(z.namelist())
+                  expected = {'main.js', 'info.json', 'mimo.svg'}
+                  if names != expected:
+                      errors.append('package entries mismatch: ' + repr(sorted(names)))
+
+          if errors:
+              print('FAILED:')
+              for e in errors:
+                  print(' - ' + e)
+              sys.exit(1)
+          print('plugin id:', info['id'])
+          print('plugin type:', info['plugin_type'])
+          print('release package present:', pkg.is_file())
+          print('all checks passed')
+          PY
