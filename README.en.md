@@ -61,7 +61,7 @@ Apply for a key in the Xiaomi MiMo open-platform console:
 
 Pick one:
 
-- **Packaged build (recommended)**: download `plugin.com.xiaomi.mimo_tts.potext` from [releases/](releases/);
+- **Packaged build (recommended)**: download the latest `plugin.com.xiaomi.mimo_tts.potext` from [Releases](../../releases);
 - **Build from source**: see [🔨 Development](#-development) below — zip the three files inside `plugin/` and rename the extension.
 
 Pot → Preferences → Service Settings → Add External Plugin → Install External Plugin, then pick the `.potext`. Once installed, **MiMo TTS [Plugin]** appears under the Speech Synthesis tab.

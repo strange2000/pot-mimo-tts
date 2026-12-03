@@ -61,7 +61,7 @@
 
 二选一：
 
-- **安装打包版（推荐）**：从 [releases/](releases/) 下载 `plugin.com.xiaomi.mimo_tts.potext`；
+- **安装打包版（推荐）**：从 [Releases](../../releases) 下载最新的 `plugin.com.xiaomi.mimo_tts.potext`；
 - **源码打包**：参见下方 [🔨 开发](#-开发)，把 `plugin/` 里的三个文件打成 zip 再改后缀。
 
 Pot → 偏好设置 → 服务设置 → 添加外部插件 → 安装外部插件，选这个 `.potext`。装好后「语音合成」标签下会出现 **MiMo TTS [插件]**。
