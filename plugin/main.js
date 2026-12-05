@@ -1,25 +1,37 @@
+function normalizeEndpoint(raw, defaultEndpoint) {
+  let endpoint = String(raw || '').trim();
+  if (!endpoint) return defaultEndpoint;
+  const m = endpoint.match(/^([a-zA-Z][a-zA-Z0-9+.-]*):\/\/(.*)$/);
+  if (!m) return 'https://' + endpoint;
+  const scheme = m[1].toLowerCase();
+  const rest = m[2];
+  if (scheme === 'https') return 'https://' + rest;
+  if (scheme === 'http') {
+    const host = rest.split(/[\/:?#]/)[0].toLowerCase();
+    if (host === 'localhost' || host === '127.0.0.1') return 'http://' + rest;
+    return 'https://' + rest;
+  }
+  return 'https://' + rest;
+}
+
 async function tts(text, lang, options = {}) {
     const { config, utils } = options;
     const { http } = utils;
     const { fetch, Body } = http;
 
     let { apiKey, voice, style, endpoint } = config;
-    if (apiKey === undefined || apiKey.length === 0) {
-        throw '请先填写小米 MiMo API Key（sk-...）';
-    }
-    if (endpoint === undefined || endpoint.length === 0) {
-        endpoint = 'https://api.xiaomimimo.com/v1/chat/completions';
-    }
-    if (!endpoint.startsWith('http')) {
-        endpoint = 'https://' + endpoint;
-    }
+    const key = (apiKey || '').trim();
+    if (!key) throw new Error('请先填写小米 MiMo API Key');
+    if (!text || !String(text).trim()) throw new Error('没有可朗读的文本');
+    const styleText = String(style || '').trim();
+    endpoint = normalizeEndpoint(endpoint, 'https://api.xiaomimimo.com/v1/chat/completions');
     if (voice === undefined || voice.length === 0) {
         voice = 'mimo_default';
     }
 
     const messages = [];
-    if (style !== undefined && style.length > 0) {
-        messages.push({ role: 'user', content: style });
+    if (styleText) {
+        messages.push({ role: 'user', content: styleText });
     }
     messages.push({ role: 'assistant', content: text });
 
@@ -33,15 +45,20 @@ async function tts(text, lang, options = {}) {
         stream: false
     };
 
-    const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-            'api-key': apiKey
-        },
-        body: Body.json(payload),
-        responseType: 1
-    });
+    let res;
+    try {
+        res = await fetch(endpoint, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'api-key': key
+            },
+            body: Body.json(payload),
+            responseType: 1
+        });
+    } catch (e) {
+        throw new Error('网络请求失败：' + (e && e.message ? e.message : String(e)));
+    }
 
     if (!res.ok) {
         throw `Http Request Error\nHttp Status: ${res.status}\n${JSON.stringify(res.data)}`;
