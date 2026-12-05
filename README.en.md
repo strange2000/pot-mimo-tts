@@ -15,7 +15,7 @@
   <img alt="license MIT" src="https://img.shields.io/badge/license-MIT-3fb950?style=flat-square">
   <img alt="zero dependencies" src="https://img.shields.io/badge/dependencies-0-2f81f7?style=flat-square">
   <img alt="platform Windows" src="https://img.shields.io/badge/platform-Windows-8b949e?style=flat-square">
-  <img alt="version 0.1.0" src="https://img.shields.io/badge/version-0.1.0-d29922?style=flat-square">
+  <img alt="version 0.1.1" src="https://img.shields.io/badge/version-0.1.1-d29922?style=flat-square">
   <img alt="tested on Pot" src="https://img.shields.io/badge/tested-Pot-2f81f7?style=flat-square">
 </p>
 
@@ -116,6 +116,8 @@ Your Windows
 ---
 
 ## 🧭 Troubleshooting
+
+- Network timeouts are governed by the Pot runtime; the plugin does not set its own timeout. Network-level failures surface a friendly message with the original error.
 
 ### 🩺 Symptom: MiMo TTS does not appear under Pot's Speech Synthesis tab
 
