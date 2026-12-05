@@ -15,7 +15,7 @@
   <img alt="license MIT" src="https://img.shields.io/badge/license-MIT-3fb950?style=flat-square">
   <img alt="zero dependencies" src="https://img.shields.io/badge/dependencies-0-2f81f7?style=flat-square">
   <img alt="platform Windows" src="https://img.shields.io/badge/platform-Windows-8b949e?style=flat-square">
-  <img alt="version 0.1.0" src="https://img.shields.io/badge/version-0.1.0-d29922?style=flat-square">
+  <img alt="version 0.1.1" src="https://img.shields.io/badge/version-0.1.1-d29922?style=flat-square">
   <img alt="tested on Pot" src="https://img.shields.io/badge/tested-Pot-2f81f7?style=flat-square">
 </p>
 
@@ -116,6 +116,8 @@ Pot 里正常触发翻译语音合成即可。插件把待合成文本放进 ass
 ---
 
 ## 🧭 排障
+
+- 网络超时由 Pot 运行时决定，插件不单独设置超时；网络层失败会给出中文提示并附原始错误信息。
 
 ### 🩺 症状：Pot 的「语音合成」里看不到 MiMo TTS
 

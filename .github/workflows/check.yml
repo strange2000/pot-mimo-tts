@@ -55,6 +55,15 @@ jobs:
                   expected = {'main.js', 'info.json', 'mimo.svg'}
                   if names != expected:
                       errors.append('package entries mismatch: ' + repr(sorted(names)))
+                  else:
+                      for name in sorted(expected):
+                          if z.read(name) != (root/'plugin'/name).read_bytes():
+                              errors.append('package content differs from source: ' + name)
+                      main_pkg = z.read('main.js').decode('utf-8')
+                      for token in ('normalizeEndpoint(', '没有可朗读的文本',
+                                    '网络请求失败', 'const styleText'):
+                          if token not in main_pkg:
+                              errors.append('packaged main.js missing v0.1.1 token: ' + token)
 
           if errors:
               print('FAILED:')
