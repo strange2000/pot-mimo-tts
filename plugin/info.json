@@ -43,7 +43,7 @@
     },
     {
       "key": "endpoint",
-      "display": "本地 / 自定义 API 地址（本地留空默认 http://127.0.0.1:18765）",
+      "display": "本地 / 自定义 API 地址（本地留空默认 http://localhost:18765）",
       "type": "input"
     }
   ],

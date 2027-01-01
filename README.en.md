@@ -15,7 +15,7 @@
   <img alt="license MIT" src="https://img.shields.io/badge/license-MIT-3fb950?style=flat-square">
   <img alt="zero dependencies" src="https://img.shields.io/badge/dependencies-0-2f81f7?style=flat-square">
   <img alt="platform Windows" src="https://img.shields.io/badge/platform-Windows-8b949e?style=flat-square">
-  <img alt="version 0.1.2" src="https://img.shields.io/badge/version-0.1.2-d29922?style=flat-square">
+  <img alt="version 0.1.3" src="https://img.shields.io/badge/version-0.1.3-d29922?style=flat-square">
   <img alt="tested on Pot" src="https://img.shields.io/badge/tested-Pot-2f81f7?style=flat-square">
 </p>
 
@@ -77,7 +77,7 @@ In Pot → Preferences → Service Settings → MiMo TTS, fill in:
 | API Key (MIMO_API_KEY) | The `sk-...` key from step 1 (optional in local mode) |
 | Voice | Default `mimo_default`; also 冰糖 / 茉莉 / 苏打 / 白桦 / Mia / Chloe / Milo / Dean |
 | Style instruction (optional) | E.g. `happy`, `gentle`, a dialect name; leave blank to let the model infer the tone |
-| Local / Custom API endpoint | Defaults to `http://127.0.0.1:18765` in local mode (auto-appends `/v1/chat/completions`) |
+| Local / Custom API endpoint | Defaults to `http://localhost:18765` in local mode (auto-appends `/v1/chat/completions`) |
 
 ### 4. Speak
 
@@ -144,6 +144,12 @@ Your Windows
 - 🔍 **Check**: the endpoint was altered, or has a path like `/audio/speech` appended.
 - 🛠️ **Minimal fix**: restore the endpoint to `https://api.xiaomimimo.com/v1/chat/completions`.
 - 📄 **Case**: Pot's official OpenAI TTS plugin force-appends `/v1/audio/speech`; MiMo uses a different interface — that is exactly why this direct-connect plugin exists.
+
+### 🩺 Symptom: `Http Request Error` (502) in local mode while Clash / FlClash is on
+
+- 🔍 **Check**: Pot's HTTP client picks up the system proxy but ignores wildcard bypass entries like `127.*`, so loopback requests are sent to the proxy, which fails with 502.
+- 🛠️ **Minimal fix**: upgrade [Koe TTS Panel](https://github.com/strange2000/koe-tts-panel) to **v0.1.14+**. Since v0.1.3 this plugin first uses the WebView's native fetch (browser engines never proxy `127.0.0.1` / `localhost`), so it **works with the proxy on or off, whatever rules or nodes you use — no settings needed**; older servers fall back to the original channel automatically.
+- 📄 **Case**: direct `127.0.0.1:18765` returns audio, while routing via `127.0.0.1:7890` (FlClash) returns an empty `502 Bad Gateway`.
 
 ### 🩺 Symptom: "MiMo TTS returned no audio data"
 

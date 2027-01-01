@@ -15,7 +15,7 @@
   <img alt="license MIT" src="https://img.shields.io/badge/license-MIT-3fb950?style=flat-square">
   <img alt="zero dependencies" src="https://img.shields.io/badge/dependencies-0-2f81f7?style=flat-square">
   <img alt="platform Windows" src="https://img.shields.io/badge/platform-Windows-8b949e?style=flat-square">
-  <img alt="version 0.1.2" src="https://img.shields.io/badge/version-0.1.2-d29922?style=flat-square">
+  <img alt="version 0.1.3" src="https://img.shields.io/badge/version-0.1.3-d29922?style=flat-square">
   <img alt="tested on Pot" src="https://img.shields.io/badge/tested-Pot-2f81f7?style=flat-square">
 </p>
 
@@ -77,7 +77,7 @@ Pot → 偏好设置 → 服务设置 → 添加外部插件 → 安装外部插
 | API Key (MIMO_API_KEY) | 第 1 步申请到的 `sk-...` Key（本地模式可留空或保留原 Key） |
 | 音色 | 默认 `mimo_default`；可选 冰糖 / 茉莉 / 苏打 / 白桦 / Mia / Chloe / Milo / Dean |
 | 发音风格（可选） | 如 `开心`、`温柔`、`东北话`；留空则让模型自动判断语气 |
-| 本地 / 自定义 API 地址 | 本地模式留空默认 `http://127.0.0.1:18765`（自动补全 `/v1/chat/completions`）；官方模式默认 `https://api.xiaomimimo.com/v1/chat/completions` |
+| 本地 / 自定义 API 地址 | 本地模式留空默认 `http://localhost:18765`（自动补全 `/v1/chat/completions`）；官方模式默认 `https://api.xiaomimimo.com/v1/chat/completions` |
 
 ### 4. 朗读
 
@@ -144,6 +144,12 @@ Pot 里正常触发翻译语音合成即可。插件把待合成文本放进 ass
 - 🔍 **判据**：API 地址被改坏，或末尾多了 `/audio/speech` 之类路径。
 - 🛠️ **最小修法**：把「API 地址」恢复成 `https://api.xiaomimimo.com/v1/chat/completions`。
 - 📄 **案例**：Pot 官方 OpenAI TTS 插件会强制拼 `/v1/audio/speech`，MiMo 不是这个接口——这正是本插件存在的原因（直连 chat/completions）。
+
+### 🩺 症状：本地模式报 `Http Request Error`（502），开了 Clash / FlClash 等代理时出现
+
+- 🔍 **判据**：Pot 底层 HTTP 客户端读到了系统代理，却不认 Windows「跳过代理」列表里的 `127.*`，把发往本机的请求交给了代理，代理转发失败返回 502。
+- 🛠️ **最小修法**：把 [Koe TTS Panel](https://github.com/strange2000/koe-tts-panel) 升级到 **v0.1.14+**。本插件 v0.1.3 起会优先走 WebView 原生直连（浏览器内核对 `127.0.0.1` / `localhost` 永不走代理），**代理开或关、规则和节点怎么切都不用改任何设置**；旧版服务会自动回退到原通道。
+- 📄 **案例**：直连 `127.0.0.1:18765` 正常返回音频，经 `127.0.0.1:7890`（FlClash）转发则返回空内容的 `502 Bad Gateway`。
 
 ### 🩺 症状：报「MiMo TTS 返回里没有音频数据」
 
