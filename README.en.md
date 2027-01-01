@@ -15,7 +15,7 @@
   <img alt="license MIT" src="https://img.shields.io/badge/license-MIT-3fb950?style=flat-square">
   <img alt="zero dependencies" src="https://img.shields.io/badge/dependencies-0-2f81f7?style=flat-square">
   <img alt="platform Windows" src="https://img.shields.io/badge/platform-Windows-8b949e?style=flat-square">
-  <img alt="version 0.1.1" src="https://img.shields.io/badge/version-0.1.1-d29922?style=flat-square">
+  <img alt="version 0.1.2" src="https://img.shields.io/badge/version-0.1.2-d29922?style=flat-square">
   <img alt="tested on Pot" src="https://img.shields.io/badge/tested-Pot-2f81f7?style=flat-square">
 </p>
 
@@ -45,6 +45,7 @@ The `plugin/` directory holds the plugin source (`info.json` + `main.js` + `mimo
 |---|---|---|
 | bob-mimo-tts | Bob (macOS) | <https://github.com/strange2000/bob-mimo-tts> |
 | pot-mimo-tts | Pot (Windows) | this repository |
+| koe-tts-panel | Local offline multilingual TTS server (ZH/EN/JA, no key) | <https://github.com/strange2000/koe-tts-panel> |
 
 ---
 
@@ -72,10 +73,11 @@ In Pot → Preferences → Service Settings → MiMo TTS, fill in:
 
 | Option | What to enter |
 |---|---|
-| API Key (MIMO_API_KEY) | The `sk-...` key from step 1 |
+| Provider (`provider`) | Default **Xiaomi MiMo Cloud**; switch in one click to **Local Compatible Server** (e.g. [Koe TTS Panel](https://github.com/strange2000/koe-tts-panel), no key needed) or **Custom Endpoint** while keeping your saved MiMo API Key intact |
+| API Key (MIMO_API_KEY) | The `sk-...` key from step 1 (optional in local mode) |
 | Voice | Default `mimo_default`; also 冰糖 / 茉莉 / 苏打 / 白桦 / Mia / Chloe / Milo / Dean |
 | Style instruction (optional) | E.g. `happy`, `gentle`, a dialect name; leave blank to let the model infer the tone |
-| API endpoint (usually untouched) | Default `https://api.xiaomimimo.com/v1/chat/completions` |
+| Local / Custom API endpoint | Defaults to `http://127.0.0.1:18765` in local mode (auto-appends `/v1/chat/completions`) |
 
 ### 4. Speak
 

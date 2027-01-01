@@ -1,17 +1,47 @@
+const DEFAULT_MIMO_ENDPOINT = 'https://api.xiaomimimo.com/v1/chat/completions';
+const DEFAULT_LOCAL_ENDPOINT = 'http://127.0.0.1:18765/v1/chat/completions';
+
+function isLocalHostUrl(url) {
+  const m = String(url || '').match(/^https?:\/\/([^\/:?#]+)/i);
+  const host = m ? m[1].toLowerCase() : '';
+  return host === 'localhost' || host === '127.0.0.1' || host === '[::1]';
+}
+
+function appendChatCompletionsPath(url) {
+  const trimmed = String(url || '').replace(/\/+$/, '');
+  if (/\/v1\/chat\/completions$/i.test(trimmed)) return trimmed;
+  if (/\/v1$/i.test(trimmed)) return trimmed + '/chat/completions';
+  const m = trimmed.match(/^(https?:\/\/[^\/]+)(\/.*)?$/i);
+  if (m && (!m[2] || m[2] === '/')) {
+    return m[1] + '/v1/chat/completions';
+  }
+  return trimmed;
+}
+
 function normalizeEndpoint(raw, defaultEndpoint) {
   let endpoint = String(raw || '').trim();
   if (!endpoint) return defaultEndpoint;
   const m = endpoint.match(/^([a-zA-Z][a-zA-Z0-9+.-]*):\/\/(.*)$/);
-  if (!m) return 'https://' + endpoint;
-  const scheme = m[1].toLowerCase();
-  const rest = m[2];
-  if (scheme === 'https') return 'https://' + rest;
-  if (scheme === 'http') {
-    const host = rest.split(/[\/:?#]/)[0].toLowerCase();
-    if (host === 'localhost' || host === '127.0.0.1') return 'http://' + rest;
-    return 'https://' + rest;
+  let resolved;
+  if (!m) {
+    const bareHost = endpoint.split(/[\/:?#]/)[0].toLowerCase();
+    const scheme = (bareHost === 'localhost' || bareHost === '127.0.0.1') ? 'http' : 'https';
+    resolved = scheme + '://' + endpoint;
+  } else {
+    const scheme = m[1].toLowerCase();
+    const rest = m[2];
+    if (scheme === 'https') {
+      resolved = 'https://' + rest;
+    } else if (scheme === 'http') {
+      const host = rest.split(/[\/:?#]/)[0].toLowerCase();
+      resolved = (host === 'localhost' || host === '127.0.0.1')
+        ? 'http://' + rest
+        : 'https://' + rest;
+    } else {
+      resolved = 'https://' + rest;
+    }
   }
-  return 'https://' + rest;
+  return appendChatCompletionsPath(resolved);
 }
 
 async function tts(text, lang, options = {}) {
@@ -19,12 +49,30 @@ async function tts(text, lang, options = {}) {
     const { http } = utils;
     const { fetch, Body } = http;
 
-    let { apiKey, voice, style, endpoint } = config;
+    let { provider, apiKey, voice, style, endpoint } = config;
+    const mode = String(provider || '').trim().toLowerCase();
     const key = (apiKey || '').trim();
-    if (!key) throw new Error('请先填写小米 MiMo API Key');
     if (!text || !String(text).trim()) throw new Error('没有可朗读的文本');
     const styleText = String(style || '').trim();
-    endpoint = normalizeEndpoint(endpoint, 'https://api.xiaomimimo.com/v1/chat/completions');
+
+    const rawEndpoint = String(endpoint || '').trim();
+    if (mode === 'local') {
+        // 本地模式：若未填写或仍留着官方域名，自动走 Koe TTS Panel 默认本地地址
+        const useRaw = rawEndpoint && !/api\.xiaomimimo\.com/i.test(rawEndpoint) ? rawEndpoint : '';
+        endpoint = normalizeEndpoint(useRaw, DEFAULT_LOCAL_ENDPOINT);
+    } else if (mode === 'mimo') {
+        // 官方云端模式：始终直连官方，保留 endpoint 里的本地地址方便随时切回
+        endpoint = DEFAULT_MIMO_ENDPOINT;
+    } else if (mode === 'custom') {
+        endpoint = normalizeEndpoint(rawEndpoint, DEFAULT_MIMO_ENDPOINT);
+    } else {
+        // 兼容旧配置（未显式选择服务源时保持原有行为）
+        endpoint = normalizeEndpoint(rawEndpoint, DEFAULT_MIMO_ENDPOINT);
+    }
+
+    const isLocal = isLocalHostUrl(endpoint);
+    if (!key && !isLocal) throw new Error('请先填写小米 MiMo API Key');
+
     if (voice === undefined || voice.length === 0) {
         voice = 'mimo_default';
     }
@@ -45,19 +93,26 @@ async function tts(text, lang, options = {}) {
         stream: false
     };
 
+    const headers = {
+        'Content-Type': 'application/json'
+    };
+    if (key) {
+        headers['api-key'] = key;
+    }
+
     let res;
     try {
         res = await fetch(endpoint, {
             method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'api-key': key
-            },
+            headers: headers,
             body: Body.json(payload),
             responseType: 1
         });
     } catch (e) {
-        throw new Error('网络请求失败：' + (e && e.message ? e.message : String(e)));
+        const hint = isLocal
+            ? '（请确认本地兼容 TTS 服务如 Koe TTS Panel 已启动）'
+            : '';
+        throw new Error('网络请求失败' + hint + '：' + (e && e.message ? e.message : String(e)));
     }
 
     if (!res.ok) {

@@ -6,8 +6,18 @@
   "homepage": "https://github.com/strange2000/pot-mimo-tts",
   "needs": [
     {
+      "key": "provider",
+      "display": "服务源",
+      "type": "select",
+      "options": {
+        "mimo": "小米 MiMo 官方云端（默认）",
+        "local": "本地离线兼容服务（如 Koe TTS Panel，免 Key）",
+        "custom": "自定义接口地址（使用下方 API 地址）"
+      }
+    },
+    {
       "key": "apiKey",
-      "display": "API Key (MIMO_API_KEY)",
+      "display": "API Key (MIMO_API_KEY，本地模式可留空或保留原 Key)",
       "type": "input"
     },
     {
@@ -33,7 +43,7 @@
     },
     {
       "key": "endpoint",
-      "display": "API 地址（一般不用改）",
+      "display": "本地 / 自定义 API 地址（本地留空默认 http://127.0.0.1:18765）",
       "type": "input"
     }
   ],
