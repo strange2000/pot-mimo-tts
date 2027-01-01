@@ -15,7 +15,7 @@
   <img alt="license MIT" src="https://img.shields.io/badge/license-MIT-3fb950?style=flat-square">
   <img alt="zero dependencies" src="https://img.shields.io/badge/dependencies-0-2f81f7?style=flat-square">
   <img alt="platform Windows" src="https://img.shields.io/badge/platform-Windows-8b949e?style=flat-square">
-  <img alt="version 0.1.3" src="https://img.shields.io/badge/version-0.1.3-d29922?style=flat-square">
+  <img alt="version 0.1.4" src="https://img.shields.io/badge/version-0.1.4-d29922?style=flat-square">
   <img alt="tested on Pot" src="https://img.shields.io/badge/tested-Pot-2f81f7?style=flat-square">
 </p>
 
@@ -148,7 +148,7 @@ Your Windows
 ### 🩺 Symptom: `Http Request Error` (502) in local mode while Clash / FlClash is on
 
 - 🔍 **Check**: Pot's HTTP client picks up the system proxy but ignores wildcard bypass entries like `127.*`, so loopback requests are sent to the proxy, which fails with 502.
-- 🛠️ **Minimal fix**: upgrade [Koe TTS Panel](https://github.com/strange2000/koe-tts-panel) to **v0.1.14+**. Since v0.1.3 this plugin first uses the WebView's native fetch (browser engines never proxy `127.0.0.1` / `localhost`), so it **works with the proxy on or off, whatever rules or nodes you use — no settings needed**; older servers fall back to the original channel automatically.
+- 🛠️ **Minimal fix**: upgrade [Koe TTS Panel](https://github.com/strange2000/koe-tts-panel) to **v0.1.15+**. Since v0.1.4 this plugin first uses the WebView's native fetch (browser engines never proxy `127.0.0.1` / `localhost`), so it **works with the proxy on or off, whatever rules or nodes you use — no settings needed**; older servers fall back to the original channel automatically.
 - 📄 **Case**: direct `127.0.0.1:18765` returns audio, while routing via `127.0.0.1:7890` (FlClash) returns an empty `502 Bad Gateway`.
 
 ### 🩺 Symptom: "MiMo TTS returned no audio data"

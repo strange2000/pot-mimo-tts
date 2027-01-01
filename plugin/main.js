@@ -124,7 +124,7 @@ async function tts(text, lang, options = {}) {
 
     // 本地服务优先走 WebView 原生 fetch：Chromium / WebKit 对 127.0.0.1 / localhost 永远直连、
     // 不经过任何系统代理，因此无论 Clash / FlClash 开关、规则或节点怎么变都能正常朗读。
-    // 需要 Koe TTS Panel v0.1.14+（放行 Pot 的 tauri 来源）；旧版或其它服务不支持时自动回退到 Pot 的 HTTP 通道。
+    // 需要 Koe TTS Panel v0.1.15+（放行 Pot 的 tauri 来源）；旧版或其它服务不支持时自动回退到 Pot 的 HTTP 通道。
     if (isLocal) {
         const nativeAudio = await tryNativeLocalFetch(endpoint, headers, payload);
         if (nativeAudio) return nativeAudio;
@@ -160,7 +160,7 @@ async function tts(text, lang, options = {}) {
 
     if (!res.ok) {
         if (isLocal && res.status === 502) {
-            throw '本地 TTS 返回 HTTP 502：系统代理（如 Clash / FlClash）拦截了本机地址。请把 Koe TTS Panel 升级到 v0.1.14 及以上（插件会自动改走不受代理影响的直连通道，无需改任何代理设置）；若使用其它本地服务，请在代理软件中让 127.0.0.1 / localhost 直连。';
+            throw '本地 TTS 返回 HTTP 502：系统代理（如 Clash / FlClash）拦截了本机地址。请把 Koe TTS Panel 升级到 v0.1.15 及以上（插件会自动改走不受代理影响的直连通道，无需改任何代理设置）；若使用其它本地服务，请在代理软件中让 127.0.0.1 / localhost 直连。';
         }
         throw `Http Request Error\nHttp Status: ${res.status}\n${JSON.stringify(res.data)}`;
     }
@@ -184,6 +184,8 @@ async function tryNativeLocalFetch(endpoint, headers, payload) {
         try {
             const resp = await nativeFetch(url, {
                 method: 'POST',
+                mode: 'cors',
+                referrerPolicy: 'origin',
                 headers: headers,
                 body: JSON.stringify(payload),
                 cache: 'no-store'
