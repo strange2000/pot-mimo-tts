@@ -113,6 +113,14 @@ async function tts(text, lang, options = {}) {
         headers['api-key'] = key;
     }
 
+    // 本地模式自动透传 Pot 检测/选中的语种，便于 Koe TTS Panel v0.3.5+ 精准路由多语种（法/西/葡/韩/日等）
+    const rawLang = String(lang || '').trim();
+    if (isLocal && rawLang && rawLang.toLowerCase() !== 'auto') {
+        const koeLang = rawLang.toLowerCase() === 'jp' ? 'ja' : rawLang;
+        headers['X-Koe-Lang'] = koeLang;
+        payload.language = koeLang;
+    }
+
     const reqInit = {
         method: 'POST',
         headers: headers,

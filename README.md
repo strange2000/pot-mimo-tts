@@ -15,7 +15,7 @@
   <img alt="license MIT" src="https://img.shields.io/badge/license-MIT-3fb950?style=flat-square">
   <img alt="zero dependencies" src="https://img.shields.io/badge/dependencies-0-2f81f7?style=flat-square">
   <img alt="platform Windows" src="https://img.shields.io/badge/platform-Windows-8b949e?style=flat-square">
-  <img alt="version 0.1.4" src="https://img.shields.io/badge/version-0.1.4-d29922?style=flat-square">
+  <img alt="version 0.1.5" src="https://img.shields.io/badge/version-0.1.5-d29922?style=flat-square">
   <img alt="tested on Pot" src="https://img.shields.io/badge/tested-Pot-2f81f7?style=flat-square">
 </p>
 
@@ -73,7 +73,7 @@ Pot → 偏好设置 → 服务设置 → 添加外部插件 → 安装外部插
 
 | 选项 | 填什么 |
 |---|---|
-| 服务源 | 默认 **小米 MiMo 官方云端**；可一键切为 **本地离线兼容服务（如 [Koe TTS Panel](https://github.com/strange2000/koe-tts-panel)，免 Key）** 或 **自定义接口地址**，切换时不清空你的 MiMo API Key |
+| 服务源 | 默认 **小米 MiMo 官方云端**；可一键切为 **本地离线兼容服务（如 [Koe TTS Panel](https://github.com/strange2000/koe-tts-panel)，免 Key、自动透传 `X-Koe-Lang` 语种给本地多语种引擎）** 或 **自定义接口地址**，切换时不清空你的 MiMo API Key |
 | API Key (MIMO_API_KEY) | 第 1 步申请到的 `sk-...` Key（本地模式可留空或保留原 Key） |
 | 音色 | 默认 `mimo_default`；可选 冰糖 / 茉莉 / 苏打 / 白桦 / Mia / Chloe / Milo / Dean |
 | 发音风格（可选） | 如 `开心`、`温柔`、`东北话`；留空则让模型自动判断语气 |
